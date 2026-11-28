@@ -14,23 +14,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare latest APK release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "Aqwam Jamali - Latest APK" --notes "آخرین نسخه قابل نصب بازی اقوام جمعلی"
-          gh release delete-asset apk-latest app-debug.apk --yes >/dev/null 2>&1 || true
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android SDK packages
+      - name: Configure Android SDK
+        shell: bash
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager پیدا نشد"
+            exit 1
+          fi
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -39,7 +40,9 @@ jobs:
       - name: Build APK
         run: gradle assembleDebug
 
-      - name: Publish APK on GitHub Releases
+      - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload apk-latest app/build/outputs/apk/debug/app-debug.apk --clobber
+        run: |
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "Aqwam Jamali - Latest APK" --notes "آخرین نسخه بازی"
+          gh release upload apk-latest app/build/outputs/apk/debug/app-debug.apk --clobber
