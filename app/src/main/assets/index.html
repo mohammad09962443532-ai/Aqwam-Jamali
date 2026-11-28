@@ -4,10 +4,10 @@
 <meta name="theme-color" content="#173b32"><title>اقوام جمعلی</title>
 <style>
 :root{--ink:#20352d;--gold:#e7bd69;--cream:#fff4dc;--wood:#68432c;--green:#17483d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#f5dfb0,#b7c9a3 65%,#758f70);font-family:Tahoma,Arial,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:pan-y}
-button{font:inherit;cursor:pointer}.app{max-width:600px;min-height:100vh;margin:auto;padding:12px 13px 85px;background:linear-gradient(180deg,#f7edcfdd,#e6d4adf2);box-shadow:0 0 35px #2338}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#d8efff,#86a9a0 58%,#344f46);font-family:Tahoma,Arial,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+button{font:inherit;cursor:pointer}.app{max-width:600px;min-height:100vh;margin:auto;padding:12px 13px 90px;background:linear-gradient(180deg,#f6e9c9ee,#d9c092f2);box-shadow:0 0 35px #172b28;border-left:5px solid #8a5a32;border-right:5px solid #8a5a32;position:relative;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}.chip{background:#17483d;color:#fff1c9;border:2px solid var(--gold);border-radius:22px;padding:8px 13px;font-weight:bold}
-.brand{margin:14px 0 10px;text-align:center;color:#fff0bd;background:linear-gradient(#91623b,#50301e);border:4px ridge var(--gold);border-radius:18px;padding:13px;text-shadow:1px 2px #2a160d;box-shadow:0 4px 0 #392416}
+.brand{margin:14px 0 10px;text-align:center;color:#fff0bd;background:linear-gradient(135deg,#174d4b,#27665b 48%,#754328);border:4px ridge var(--gold);border-radius:18px;padding:13px;text-shadow:1px 2px #2a160d;box-shadow:0 4px 0 #392416}
 .brand h1{font-size:clamp(27px,7vw,39px);margin:0}.brand small{display:block;margin-top:6px;color:#f5dfb0}
 .page{display:none}.page.active{display:block}.panel{background:#fff8e8;border:2px solid #b58a50;border-radius:17px;padding:13px;margin:10px 0;box-shadow:0 3px 0 #b58a50}
 .hero{display:flex;align-items:center;justify-content:space-around;text-align:center;min-height:110px;background:linear-gradient(120deg,#e6c58c,#f9e8bf)}
@@ -33,11 +33,29 @@ button{font:inherit;cursor:pointer}.app{max-width:600px;min-height:100vh;margin:
 .shopitem{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #dfc99e;padding:10px 0}
 select,input{font:inherit;padding:7px;border-radius:8px;border:1px solid #a9824e;background:#fff9eb}
 @media(max-width:360px){.app{padding-inline:8px}.slot{height:34px}.wheel{padding:13px;gap:5px}.letter{font-size:23px}}
-</style></head><body><main class="app">
+
+.brand:after{content:"✦  ✧  ✦";display:block;color:#e7bd69;letter-spacing:10px;margin-top:5px}
+.panel,.menu,.primary,.secondary,.chip{transition:transform .15s,filter .15s}
+button:active{transform:translateY(2px) scale(.98);filter:brightness(1.12)}
+.menu{background:linear-gradient(145deg,#fff4d8,#d6ad70);box-shadow:inset 0 1px #fff,0 3px #936536}
+.primary{background:linear-gradient(135deg,#2e8967,#124536 70%);box-shadow:inset 0 1px #ffffff66,0 4px #0c3026}
+.secondary{background:linear-gradient(135deg,#c38a4e,#704327);box-shadow:inset 0 1px #ffffff55,0 3px #54351e}
+.hero:before{content:"افغانستان";position:absolute;right:8px;bottom:3px;color:#8b623c22;font-size:34px;font-weight:900;pointer-events:none}
+.brand h1{text-shadow:0 2px 0 #3b2114,0 0 10px #f5d48a}
+.level{box-shadow:inset 0 1px #fff,0 3px #906338}
+.slot.found{animation:foundPop .28s ease-out}
+@keyframes foundPop{0%{transform:scale(.7)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 #ffd76a}50%{box-shadow:0 0 16px #ffd76a}}
+.letter.selected{animation:pulseGlow .55s infinite}
+#fxLayer{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.fxstar{position:absolute;font-size:22px;animation:fall 900ms ease-out forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) scale(.5) rotate(0)}100%{opacity:0;transform:translateY(170px) scale(1.4) rotate(220deg)}}
+@media(max-width:380px){.avatar{width:98px;height:136px;flex-basis:98px}.hero{min-height:160px}.hero .muted{font-size:12px}}
+</style></head><body><div id="fxLayer"></div><main class="app">
 <div class="top"><button class="chip" onclick="go('settings')">⚙ تنظیمات</button><div class="chip">🪙 <span id="coinTop">۲۵۰</span></div></div>
 <header class="brand"><h1>اقوام جمعلی</h1><small>بازی واژه‌یابی با رنگ‌وبوی فرهنگ افغانستان</small></header>
 <section id="home" class="page active">
-<div class="panel hero"><div class="avatar">🧔🏻</div><div><div class="decor">🏔️ 🪕</div><b>به بازی خوش آمدین</b><p class="muted">حرف‌ها را با انگشت وصل کن و واژه بساز.</p></div></div>
+<div class="panel hero"><div class="avatar"><img src="player-photo.jpg" alt="بازیکن"></div><div><div class="decor">🏔️ 🪕</div><b>به بازی خوش آمدین</b><p class="muted">حرف‌ها را با انگشت وصل کن و واژه بساز.</p></div></div>
 <button class="primary" onclick="startGame()">شروع بازی</button>
 <div class="grid" style="margin-top:10px">
 <button class="menu" onclick="go('levels')"><b>🗺</b>نقشه مرحله‌ها</button><button class="menu" onclick="go('shop')"><b>🪙</b>فروشگاه</button>
@@ -55,7 +73,7 @@ select,input{font:inherit;padding:7px;border-radius:8px;border:1px solid #a9824e
 <section id="shop" class="page"><div class="panel"><h2>فروشگاه</h2><div id="shopList"></div></div><button class="primary" onclick="go('home')">بازگشت</button></section>
 <section id="missions" class="page"><div class="panel"><h2>جایزه روزانه</h2><p id="dailyText">هر روز جایزه بگیرین.</p><button class="primary" onclick="dailyReward()">گرفتن ۵۰ سکه</button></div><button class="primary" onclick="go('home')">بازگشت</button></section>
 <section id="profile" class="page"><div class="panel"><h2>پروفایل بازیکن</h2><div class="row">مرحله <b id="pStage">۱</b></div><div class="row">امتیاز <b id="pScore">۰</b></div><div class="row">واژه‌ها <b id="pWords">۰</b></div><div class="row">روزهای جایزه <b id="pDays">۰</b></div></div><button class="primary" onclick="go('home')">بازگشت</button></section>
-<section id="settings" class="page"><div class="panel"><h2>تنظیمات</h2><div class="row">صدا <input type="checkbox" id="sound" checked onchange="saveSettings()"></div><div class="row">لرزش <input type="checkbox" id="vib" checked onchange="saveSettings()"></div><div class="row">زبان متن <select id="lang" onchange="saveSettings()"><option value="fa-AF">دری افغانستان</option><option value="fa">فارسی</option></select></div></div><button class="primary" onclick="go('home')">بازگشت</button></section>
+<section id="settings" class="page"><div class="panel"><h2>تنظیمات</h2><div class="row">افکت صدا <input type="checkbox" id="sound" checked onchange="saveSettings()"></div><div class="row">گویندگی <input type="checkbox" id="voice" checked onchange="saveSettings()"></div><div class="row">لرزش <input type="checkbox" id="vib" checked onchange="saveSettings()"></div><div class="row">زبان متن <select id="lang" onchange="saveSettings()"><option value="fa-AF">دری افغانستان</option><option value="fa">فارسی</option></select></div></div><button class="primary" onclick="go('home')">بازگشت</button></section>
 <section id="help" class="page"><div class="panel"><h2>روش بازی</h2><p class="muted">انگشت خود را روی حرف اول بگذارین و بدون برداشتن انگشت، روی حرف‌های بعدی بکشین. وقتی انگشت را بردارین، واژه خودکار بررسی می‌شود. اگر درست باشد در جدول ثبت می‌شود؛ اگر نادرست باشد پیام اشتباه می‌آید. دکمه ثبت وجود ندارد.</p></div><button class="primary" onclick="go('home')">بازگشت</button></section>
 <section id="admin" class="page"><div class="panel"><h2>مدیریت محلی</h2><p class="muted">این بخش فقط روی همین دستگاه کار می‌کند.</p><button class="secondary" onclick="addCoins(500)">افزودن ۵۰۰ سکه</button><div class="row">رفتن به مرحله <input id="adminStage" type="number" min="1" value="1"><button class="secondary" onclick="adminGo()">برو</button></div><button class="secondary" onclick="resetGame()">پاک‌کردن پیشرفت</button></div><button class="primary" onclick="go('home')">بازگشت</button></section>
 </main>
@@ -66,22 +84,31 @@ const stages=[
 [['د','و','س','ت'],['دوست','دست','سود']], [['ب','ا','ر','ا','ن'],['باران','بار','ران']], [['خ','ا','ن','ه'],['خانه','خان','نخ']], [['د','ر','خ','ت'],['درخت','ترد','دخت']], [['س','ب','ز','ی'],['سبزی','سبز','زیب']],
 [['م','ی','و','ه'],['میوه','موی','هوی']], [['ک','و','ه'],['کوه','هو']], [['د','ر','ی','ا'],['دریا','یار','دار']], [['آ','س','م','ا','ن'],['آسمان','نام','مان']], [['ب','ه','ا','ر'],['بهار','بار','راه']],
 [['پ','د','ر'],['پدر','پر','در']], [['م','ا','ه'],['ماه','ما','ها']], [['ن','و','ر'],['نور','نو','رو']], [['س','ت','ا','ر','ه'],['ستاره','تار','سار']], [['د','و','ت','ا','ر'],['دوتار','تار','دار']],
-[['ق','ا','ل','ی'],['قالی','قال','یال']], [['ب','ا','ز','ا','ر'],['بازار','باز','زار']], [['آ','ف','ت','ا','ب'],['آفتاب','تاب','آب']], [['س','ر','م','ا'],['سرما','مار','سرا']], [['م','ه','ر','ب','ا','ن'],['مهربان','مهر','بار']]
+[['ق','ا','ل','ی'],['قالی','قال','یال']], [['ب','ا','ز','ا','ر'],['بازار','باز','زار']], [['آ','ف','ت','ا','ب'],['آفتاب','تاب','آب']], [['س','ر','م','ا'],['سرما','مار','سرا']], [['م','ک','ت','ب'],['مکتب','کتب','تب']], [['ش','ا','ه','ر'],['شاه','راه','شهر']],
+[['ه','ن','د','و'],['هندو','هند','دهن']], [['ا','ف','غ','ا','ن'],['افغان','غان','فان']],
+[['ک','ا','ب','ل'],['کابل','بال','کال']], [['ه','ر','ا','ت'],['هرات','راه','تار']],
+[['ب','ا','م','ی','ا','ن'],['بامیان','بام','نام']], [['ب','ا','د','ا','م'],['بادام','دام','بام']],
+[['چ','ا','ی'],['چای','چی','ای']], [['ن','ا','ن'],['نان','نا','ان']]
 ];
 const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-let stage=+(localStorage.aj_stage||0),coins=+(localStorage.aj_coins||250),score=+(localStorage.aj_score||0),total=+(localStorage.aj_total||0),days=+(localStorage.aj_days||0),found=JSON.parse(localStorage.aj_found||'{}'),lettersOrder=[],path=[],entry='',pointer=false,opts=JSON.parse(localStorage.aj_opts||'{"sound":true,"vib":true,"lang":"fa-AF"}');
+let stage=+(localStorage.aj_stage||0),coins=+(localStorage.aj_coins||250),score=+(localStorage.aj_score||0),total=+(localStorage.aj_total||0),days=+(localStorage.aj_days||0),found=JSON.parse(localStorage.aj_found||'{}'),lettersOrder=[],path=[],entry='',pointer=false,opts=JSON.parse(localStorage.aj_opts||'{"sound":true,"voice":true,"vib":true,"lang":"fa-AF"}');
 function save(){localStorage.aj_stage=stage;localStorage.aj_coins=coins;localStorage.aj_score=score;localStorage.aj_total=total;localStorage.aj_days=days;localStorage.aj_found=JSON.stringify(found);$('coinTop').textContent=fa(coins);$('homeStage').textContent=fa(stage+1);$('homeScore').textContent=fa(score);$('homeWords').textContent=fa(total)}
 function wordsDone(){return found[stage]||[]}
-function beep(ok=true){if(!opts.sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:190;g.gain.value=.06;o.start();o.stop(c.currentTime+.12)}catch(e){}}
+let audioCtx=null;
+function tone(freq,when,dur,type='sine',vol=.045){if(!opts.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime+when);g.gain.setValueAtTime(.0001,audioCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(vol,audioCtx.currentTime+when+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+when+dur);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+when);o.stop(audioCtx.currentTime+when+dur+.02)}catch(e){}}
+function beep(ok=true){if(!opts.sound)return;if(ok){tone(523,0,.12);tone(659,.09,.14);tone(784,.19,.22)}else{tone(220,0,.16,'triangle');tone(165,.13,.2,'triangle')}}
+function winFx(){for(let i=0;i<16;i++){let e=document.createElement('span');e.className='fxstar';e.textContent=['✦','★','✧','❖'][i%4];e.style.left=(5+Math.random()*90)+'%';e.style.top=(8+Math.random()*35)+'%';$('fxLayer').appendChild(e);setTimeout(()=>e.remove(),950)}tone(523,0,.16);tone(659,.13,.16);tone(784,.26,.16);tone(1046,.4,.34)}
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.letter'))tone(420,0,.035,'sine',.012)},true);
 function buzz(){if(opts.vib&&navigator.vibrate)navigator.vibrate(25)}
-function msg(t,ok=true){$('msg').textContent=t;beep(ok);if(!ok)buzz()}
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='levels')drawMap();if(id==='shop')drawShop();if(id==='profile')drawProfile();if(id==='missions')drawMissions();if(id==='settings'){ $('sound').checked=opts.sound;$('vib').checked=opts.vib;$('lang').value=opts.lang}save()}
+function speak(t){if(!opts.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fa-AF';u.rate=.92;u.pitch=1; speechSynthesis.speak(u)}catch(e){}}
+function msg(t,ok=true){$('msg').textContent=t;beep(ok);speak(t);if(!ok)buzz()}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='levels')drawMap();if(id==='shop')drawShop();if(id==='profile')drawProfile();if(id==='missions')drawMissions();if(id==='settings'){ $('sound').checked=opts.sound;$('voice').checked=opts.voice!==false;$('vib').checked=opts.vib;$('lang').value=opts.lang}save()}
 function startGame(){if(stage>=stages.length)stage=stages.length-1;lettersOrder=stages[stage][0].slice();go('play');render()}
 function render(){let s=stages[stage],done=wordsDone();$('levelName').textContent='مرحله '+fa(stage+1);$('progress').textContent=fa(done.length)+'/'+fa(s[1].length);let board=$('board');board.innerHTML='';s[1].forEach(w=>{let row=document.createElement('div');row.className='wordrow';[...w].forEach(ch=>{let cell=document.createElement('div');cell.className='slot'+(done.includes(w)?' found':'');cell.textContent=done.includes(w)?ch:'';row.appendChild(cell)});board.appendChild(row)});$('entry').textContent=entry||'حرف‌ها را وصل کن';let wheel=$('wheel');wheel.innerHTML='';lettersOrder.forEach((ch,i)=>{let b=document.createElement('button');b.className='letter'+(path.includes(i)?' selected':'');b.textContent=ch;b.dataset.i=i;b.addEventListener('pointerdown',e=>{e.preventDefault();begin(i)});b.addEventListener('pointerenter',e=>{if(pointer)add(i)});wheel.appendChild(b)});drawTrace();save()}
 function begin(i){pointer=true;path=[];entry='';add(i);window.addEventListener('pointerup',end,{once:true})}
 document.addEventListener('pointermove',e=>{if(!pointer)return;let el=document.elementFromPoint(e.clientX,e.clientY);let b=el&&el.closest('.letter');if(b)add(+b.dataset.i)});
 function add(i){if(path.includes(i))return;path.push(i);entry=path.map(k=>lettersOrder[k]).join('');$('entry').textContent=entry;document.querySelectorAll('.letter').forEach((b,k)=>b.classList.toggle('selected',path.includes(k)));drawTrace()}
-function end(){if(!pointer)return;pointer=false;let w=entry,answers=stages[stage][1],done=wordsDone();if(!w){path=[];render();return}if(answers.includes(w)&&!done.includes(w)){done.push(w);found[stage]=done;score+=10;total++;coins+=5;msg('آفرین! واژه درست است؛ ۵ سکه گرفتین.');if(done.length===answers.length){coins+=30;score+=50;msg('مرحله تکمیل شد؛ ۳۰ سکه جایزه گرفتین.');save();render();setTimeout(()=>{if(stage<stages.length-1)stage++;path=[];entry='';render()},1100);return}}else if(done.includes(w)){msg('این واژه را پیش از این پیدا کردین.',false)}else{msg('اشتباه است؛ دوباره کوشش کنین.',false)}path=[];entry='';render()}
+function end(){if(!pointer)return;pointer=false;let w=entry,answers=stages[stage][1],done=wordsDone();if(!w){path=[];render();return}if(answers.includes(w)&&!done.includes(w)){done.push(w);found[stage]=done;score+=10;total++;coins+=5;msg('آفرین! واژه درست است؛ ۵ سکه گرفتین.');if(done.length===answers.length){coins+=30;score+=50;msg('مرحله تکمیل شد؛ ۳۰ سکه جایزه گرفتین.');winFx();save();render();setTimeout(()=>{if(stage<stages.length-1)stage++;path=[];entry='';render()},1100);return}}else if(done.includes(w)){msg('این واژه را پیش از این پیدا کردین.',false)}else{msg('اشتباه است؛ دوباره کوشش کنین.',false)}path=[];entry='';render()}
 function drawTrace(){let svg=$('trace'),wheel=$('wheel');if(!svg||!wheel)return;let r=wheel.getBoundingClientRect(),wr=$('wheelwrap').getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);svg.innerHTML='';if(path.length<2)return;let pts=path.map(i=>{let b=document.querySelectorAll('.letter')[i].getBoundingClientRect();return [b.left+b.width/2-r.left,b.top+b.height/2-r.top]});let p=document.createElementNS('http://www.w3.org/2000/svg','polyline');p.setAttribute('points',pts.map(x=>x.join(',')).join(' '));p.setAttribute('fill','none');p.setAttribute('stroke','#ffe28b');p.setAttribute('stroke-width','8');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p)}
 function clearEntry(){path=[];entry='';render()}
 function shuffle(){lettersOrder.sort(()=>Math.random()-.5);path=[];entry='';render()}
@@ -91,7 +118,7 @@ function drawShop(){let items=[['راهنمای واژه','۱۰۰ سکه',()=>hi
 function dailyReward(){let today=new Date().toDateString();if(localStorage.aj_reward===today){$('dailyText').textContent='جایزه امروز را گرفته‌این.';return}localStorage.aj_reward=today;coins+=50;days++;save();$('dailyText').textContent='۵۰ سکه دریافت کردین.'}
 function drawMissions(){$('dailyText').textContent=localStorage.aj_reward===new Date().toDateString()?'جایزه امروز را گرفته‌این.':'برای گرفتن ۵۰ سکه دکمه را بزنین.'}
 function drawProfile(){$('pStage').textContent=fa(stage+1);$('pScore').textContent=fa(score);$('pWords').textContent=fa(total);$('pDays').textContent=fa(days)}
-function saveSettings(){opts={sound:$('sound').checked,vib:$('vib').checked,lang:$('lang').value};localStorage.aj_opts=JSON.stringify(opts)}
+function saveSettings(){opts={sound:$('sound').checked,voice:$('voice').checked,vib:$('vib').checked,lang:$('lang').value};localStorage.aj_opts=JSON.stringify(opts)}
 function addCoins(n){coins+=n;save();msg(fa(n)+' سکه اضافه شد.')}
 function adminGo(){stage=Math.max(0,Math.min(stages.length-1,(+$('adminStage').value||1)-1));startGame()}
 function resetGame(){if(!confirm('همه پیشرفت پاک شود؟'))return;Object.keys(localStorage).filter(k=>k.startsWith('aj_')).forEach(k=>localStorage.removeItem(k));stage=0;coins=250;score=0;total=0;days=0;found={};save();go('home')}
