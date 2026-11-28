@@ -1,0 +1,63 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>اقوام جمعلی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(#72c9f5 0 25%,#e7c18c 25%);color:#512b17}
+.wrap{min-height:100vh;padding:10px 12px 20px;background:radial-gradient(ellipse at 50% 45%,#fff7 0,transparent 65%)}
+.top{display:flex;justify-content:space-between}.wood{background:linear-gradient(#d99b48,#87431b);color:#fff4d6;border:3px ridge #e9bd67;border-radius:15px;padding:9px 12px;font-weight:bold;text-shadow:1px 2px #57270e;box-shadow:0 3px #633313;font-family:inherit}
+h1{text-align:center;margin:12px auto;padding:12px 5px;max-width:520px;color:#ffdc58;background:linear-gradient(#9b5b29,#633416);border:5px ridge #e9bd67;border-radius:22px;text-shadow:2px 3px #51240c;font-size:clamp(28px,7vw,40px)}
+.hero{display:flex;align-items:center;justify-content:space-around;max-width:520px;margin:auto;height:100px}.man{font-size:67px}.food{font-size:43px;text-align:center}.food small{display:block;font-size:12px;font-weight:bold}
+.info{display:flex;justify-content:space-between;max-width:520px;margin:6px auto;font-weight:bold}
+.game{max-width:520px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-height:180px;align-content:center}
+.cell{aspect-ratio:1;border-radius:7px;background:linear-gradient(#fff7e5,#e7c995);border:2px solid #b88748;box-shadow:0 2px #815024;display:grid;place-items:center;font-size:20px;font-weight:bold}
+.cell.done{background:linear-gradient(#f7d56e,#d89a37);color:#4d260e}
+.wheel{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px;border-radius:50%;background:radial-gradient(#b87935,#603015);border:5px ridge #e7b65a;aspect-ratio:1;align-items:center}
+.letter{border-radius:50%;aspect-ratio:1;width:100%;border:2px solid #b88a4b;background:linear-gradient(#fff5d9,#e6c78b);font-size:clamp(20px,6vw,29px);font-weight:bold;color:#512b17}
+.entry{max-width:520px;margin:10px auto 4px;min-height:44px;text-align:center;background:#fff2d5;border:2px solid #b9823c;border-radius:12px;padding:9px;font-size:22px;font-weight:bold;letter-spacing:3px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px;margin:8px auto}
+.actions button{padding:10px 3px;font-size:12px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:520px;margin:10px auto}
+.nav button{font-size:12px}
+#msg{text-align:center;min-height:24px;font-size:13px;font-weight:bold}
+@media(max-width:360px){.game{gap:6px}.cell{font-size:17px}.man{font-size:55px}.actions button{font-size:10px}}
+</style></head><body><main class="wrap">
+<div class="top"><button class="wood" onclick="showMsg('بازی کاملاً آفلاین است')">⚙ تنظیمات</button><div class="wood">🪙 <span id="coins">۲۵۰</span></div></div>
+<h1>اقوام جمعلی</h1>
+<div class="hero"><div class="man">🧔🏻‍♂️</div><div class="food">🍛<small>قابلی‌پلو</small></div><div class="food">🪕<small>دوتار</small></div></div>
+<div class="info"><span id="level">مرحله ۱</span><span id="progress">۰ از ۳ کلمه</span></div>
+<section class="game"><div class="board" id="board"></div><div class="wheel" id="wheel"></div></section>
+<div class="entry" id="entry">حروف را انتخاب کن</div><div id="msg">حروف را لمس کن، سپس «ثبت کلمه» را بزن.</div>
+<div class="actions">
+<button class="wood" onclick="submitWord()">ثبت کلمه</button><button class="wood" onclick="erase()">پاک‌کردن</button><button class="wood" onclick="shuffle()">جابه‌جایی</button><button class="wood" onclick="hint()">راهنما ۱۰۰</button>
+</div>
+<div class="nav"><button class="wood" onclick="showMsg('چالش روزانه در حالت آفلاین')">🏆 روزانه</button><button class="wood" onclick="showMap()">🗺 مراحل</button><button class="wood" onclick="showMsg('امتیاز: '+fa(doneTotal*10))">⭐ امتیاز</button></div>
+</main><script>
+const stages=[
+ {letters:["م","ا","د","ر"],words:["مادر","رام","دار"]},
+ {letters:["ز","ی","ب","ا"],words:["زیبا","بازی","آبی"]},
+ {letters:["ک","ت","ا","ب"],words:["کتاب","تاب","بابا"]},
+ {letters:["گ","ل","ا","ب"],words:["گلاب","بال","گل"]},
+ {letters:["ن","ا","ر","ج"],words:["انار","جار","ران"]}
+];
+let stage=Number(localStorage.getItem("aj_stage")||0),coins=Number(localStorage.getItem("aj_coins")||250),done=[],entry="";
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function save(){localStorage.setItem("aj_stage",stage);localStorage.setItem("aj_coins",coins)}
+function showMsg(t){document.getElementById("msg").textContent=t}
+function render(){
+ let s=stages[stage%stages.length];document.getElementById("coins").textContent=fa(coins);
+ document.getElementById("level").textContent="مرحله "+fa(stage+1);
+ document.getElementById("progress").textContent=fa(done.length)+" از "+fa(s.words.length)+" کلمه";
+ document.getElementById("entry").textContent=entry||"حروف را انتخاب کن";
+ let b=document.getElementById("board");b.innerHTML="";
+ s.words.forEach(w=>{let row=document.createElement("div");row.style.display="contents";for(let i=0;i<w.length;i++){let c=document.createElement("div");c.className="cell"+(done.includes(w)?" done":"");c.textContent=done.includes(w)?w[i]:"";b.appendChild(c)}})
+ let wheel=document.getElementById("wheel");wheel.innerHTML="";
+ s.letters.forEach((l,i)=>{let x=document.createElement("button");x.className="letter";x.textContent=l;x.onclick=()=>{entry+=l;render()};wheel.appendChild(x)});
+}
+function submitWord(){if(!entry)return;let s=stages[stage%stages.length];if(s.words.includes(entry)&&!done.includes(entry)){done.push(entry);entry="";showMsg("آفرین! کلمه درست بود");if(done.length===s.words.length){coins+=30;showMsg("مرحله کامل شد؛ ۳۰ سکه جایزه گرفتی");save();setTimeout(()=>{stage++;done=[];save();render()},1100)}}else showMsg("این کلمه در این مرحله نیست");entry="";render()}
+function erase(){entry=entry.slice(0,-1);render()}
+function shuffle(){let s=stages[stage%stages.length];s.letters.sort(()=>Math.random()-.5);render()}
+function hint(){if(coins<100){showMsg("سکه کافی نیست");return}let s=stages[stage%stages.length],next=s.words.find(w=>!done.includes(w));if(!next){showMsg("همه کلمات پیدا شده‌اند");return}coins-=100;save();entry=next;render();showMsg("کلمه پیشنهادی نمایش داده شد؛ برای ثبت، ثبت کلمه را بزن")}
+function showMap(){showMsg("مرحله فعلی: "+fa(stage+1)+" — مراحل بعدی با تکمیل این مرحله باز می‌شوند")}
+let doneTotal=0;render();
+</script></body></html>
